@@ -1,4 +1,3 @@
-<img width="1449" height="799" alt="retrieval_comparison" src="https://github.com/user-attachments/assets/e737ce0f-9288-42b1-9d95-e5f5eca573de" />
 # Scientific Hybrid RAG: retrieval, grounding and honest evaluation
 
 I built an end-to-end Retrieval-Augmented Generation (RAG) system over scientific literature (BEIR **SciFact**), then spent as much effort testing it as building it. It retrieves evidence, answers with citations, and gets audited for the ways it can be wrong.
