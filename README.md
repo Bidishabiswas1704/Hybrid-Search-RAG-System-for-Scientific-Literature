@@ -1,5 +1,3 @@
-[README (1).md](https://github.com/user-attachments/files/37043509/README.1.md)
-
 # Scientific Hybrid RAG: retrieval, grounding and honest evaluation
 
 I built an end-to-end Retrieval-Augmented Generation (RAG) system over scientific literature (BEIR **SciFact**), then spent as much effort testing it as building it. It retrieves evidence, answers with citations, and gets audited for the ways it can be wrong.
@@ -25,7 +23,7 @@ Teams in healthcare, pharma, legal, finance and enterprise search need LLM answe
 
 ## Architecture
 
-![RAG pipeline](https://raw.githubusercontent.com/Bidishabiswas1704/Hybrid-Search-RAG-System-for-Scientific-Literature/main/images/pipeline.png)
+<img width="1520" height="672" alt="pipeline" src="https://github.com/user-attachments/assets/7f268dbc-ed0d-40e8-aeb8-48ec834a136f" />
 
 ## The data
 
