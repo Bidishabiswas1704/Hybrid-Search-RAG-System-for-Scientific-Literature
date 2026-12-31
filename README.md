@@ -1,3 +1,4 @@
+<img width="1449" height="799" alt="retrieval_comparison" src="https://github.com/user-attachments/assets/e737ce0f-9288-42b1-9d95-e5f5eca573de" />
 # Scientific Hybrid RAG: retrieval, grounding and honest evaluation
 
 I built an end-to-end Retrieval-Augmented Generation (RAG) system over scientific literature (BEIR **SciFact**), then spent as much effort testing it as building it. It retrieves evidence, answers with citations, and gets audited for the ways it can be wrong.
@@ -36,19 +37,19 @@ SciFact contains scientific claims as queries, abstracts as the corpus, and rele
 
 ### 1. Dense retrieval beat BM25, and plain hybrid did not beat dense
 
-![Retrieval comparison](https://raw.githubusercontent.com/Bidishabiswas1704/Hybrid-Search-RAG-System-for-Scientific-Literature/main/images/retrieval_comparison.png)
+<img width="1449" height="799" alt="retrieval_comparison" src="https://github.com/user-attachments/assets/9f70f4dc-ad54-48c9-b04f-9d52ab152825" />
 
 Hybrid search is often assumed to be an upgrade. Here, equal-weight fusion let the weaker BM25 ranking pull down the stronger dense ranking. Hybrid only came out on top, narrowly, after reranking.
 
 ### 2. A small sample would have misled me
 
-![30 versus 300 queries](https://raw.githubusercontent.com/Bidishabiswas1704/Hybrid-Search-RAG-System-for-Scientific-Literature/main/images/sample_size.png)
+<img width="1115" height="673" alt="sample_size" src="https://github.com/user-attachments/assets/8443185c-4a2c-4d1a-bb8d-c303b49ef570" />
 
 On the first 30 queries, hybrid led on MRR and nDCG. On all 300, dense led clearly.
 
 ### 3. One hard query explains the gap
 
-![Failure case](https://raw.githubusercontent.com/Bidishabiswas1704/Hybrid-Search-RAG-System-for-Scientific-Literature/main/images/failure_case_rank.png)
+<img width="1408" height="625" alt="failure_case_rank" src="https://github.com/user-attachments/assets/b1442b6b-6726-4917-9e47-bdd4b43919d2" />
 
 The query says *"0-dimensional biomaterials"*. The relevant abstract talks about *nanotechnologies* and *stem cells*. BM25 had no matching words and scored it 0.0. Embeddings placed it 6th, and fusion pushed it down to 16th. The cross-encoder did not recover it into the top 10 either. A reranker is not a guaranteed fix for domain vocabulary.
 
@@ -56,13 +57,13 @@ The query says *"0-dimensional biomaterials"*. The relevant abstract talks about
 
 ### 4. The reranker buys a little quality at a high price
 
-![Quality versus latency](https://raw.githubusercontent.com/Bidishabiswas1704/Hybrid-Search-RAG-System-for-Scientific-Literature/main/images/quality_vs_latency.png)
+<img width="1269" height="773" alt="quality_vs_latency" src="https://github.com/user-attachments/assets/4c5f3285-774f-47cb-92f0-9c117e252e10" />
 
 For a fair test, dense and dense + reranker used the **same top-100 candidate pool**. Recall@10 rose from 0.823 to 0.848 and nDCG@10 from 0.695 to 0.712, while latency rose from 0.03 s to 2.4 s. I did not run a significance test on this pair.
 
 ### 5. I cannot claim a statistical winner
 
-![Bootstrap confidence intervals](https://raw.githubusercontent.com/Bidishabiswas1704/Hybrid-Search-RAG-System-for-Scientific-Literature/main/images/bootstrap_ci.png)
+<img width="1281" height="588" alt="bootstrap_ci" src="https://github.com/user-attachments/assets/ba2ec773-dc5e-4a25-9f9f-45896a24a37c" />
 
 Hybrid + reranker has the highest mean scores, but its lead over dense + reranker is not statistically established (paired bootstrap, 10,000 resamples).
 
@@ -70,7 +71,7 @@ Hybrid + reranker has the highest mean scores, but its lead over dense + reranke
 
 Gemini receives the top 5 numbered sources and is told to use only that evidence, cite it, and say when it is not enough. I tested 5 answerable, 5 partially answerable and 5 unanswerable questions.
 
-![Review scores](https://raw.githubusercontent.com/Bidishabiswas1704/Hybrid-Search-RAG-System-for-Scientific-Literature/main/images/human_scores.png)
+<img width="1351" height="665" alt="human_scores" src="https://github.com/user-attachments/assets/5e76aace-62d6-45ea-83f7-5c81072e7869" />
 
 The weakest results were Q06 and Q08. Both were fluent, cited, and passed the citation-number check.
 
@@ -79,13 +80,13 @@ The weakest results were Q06 and Q08. Both were fluent, cited, and passed the ci
 
 ### Latency has a long tail
 
-![Generation latency](https://raw.githubusercontent.com/Bidishabiswas1704/Hybrid-Search-RAG-System-for-Scientific-Literature/main/images/generation_latency.png)
+<img width="1357" height="665" alt="generation_latency" src="https://github.com/user-attachments/assets/4ddbf71b-9ca2-40c1-a65c-37bef68d9adf" />
 
 The median was 8.7 s, but Q08 and Q11 took about 44 s each.
 
 ### An LLM judge missed these errors
 
-![Judge versus my review](https://raw.githubusercontent.com/Bidishabiswas1704/Hybrid-Search-RAG-System-for-Scientific-Literature/main/images/judge_vs_human.png)
+<img width="1064" height="695" alt="judge_vs_human" src="https://github.com/user-attachments/assets/5477295c-fdf8-4d13-a2da-560c0fa568e5" />
 
 Stricter judge instructions and a claim-level audit still did not reliably catch Q08. A narrow audit that extracts each **material → application** pair from the source did flag it. I designed that audit after finding the error, so it still needs testing on unseen cases.
 
